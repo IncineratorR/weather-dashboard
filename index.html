@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard | Real-Time Forecasts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="header-content">
+                <h1>🌤️ Weather Dashboard</h1>
+                <div class="search-box">
+                    <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off">
+                    <button id="searchBtn">🔍</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="loading" class="loading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error" class="error-msg" style="display:none;"></div>
+
+            <!-- Welcome screen -->
+            <div id="welcome" class="welcome">
+                <div class="welcome-icon">🌍</div>
+                <h2>Welcome to Weather Dashboard</h2>
+                <p>Search for any city to see current weather and 5-day forecast</p>
+                <div class="popular-cities">
+                    <h3>Popular Cities</h3>
+                    <div class="city-chips">
+                        <button class="city-chip" data-city="Delhi">🇮🇳 Delhi</button>
+                        <button class="city-chip" data-city="Mumbai">🇮🇳 Mumbai</button>
+                        <button class="city-chip" data-city="London">🇬🇧 London</button>
+                        <button class="city-chip" data-city="New York">🇺🇸 New York</button>
+                        <button class="city-chip" data-city="Tokyo">🇯🇵 Tokyo</button>
+                        <button class="city-chip" data-city="Dubai">🇦🇪 Dubai</button>
+                        <button class="city-chip" data-city="Singapore">🇸🇬 Singapore</button>
+                        <button class="city-chip" data-city="Paris">🇫🇷 Paris</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Content -->
+            <div id="weatherContent" style="display:none;">
+                <!-- Current Weather -->
+                <section class="current-weather">
+                    <div class="current-main">
+                        <div class="current-left">
+                            <div class="weather-icon-large" id="currentIcon">☀️</div>
+                            <div class="current-temp" id="currentTemp">--°C</div>
+                            <div class="current-desc" id="currentDesc">--</div>
+                        </div>
+                        <div class="current-right">
+                            <h2 id="cityName">--</h2>
+                            <p id="dateTime" class="date-time">--</p>
+                            <div class="current-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">🌡️</span>
+                                    <div>
+                                        <div class="detail-label">Feels Like</div>
+                                        <div class="detail-value" id="feelsLike">--°C</div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💧</span>
+                                    <div>
+                                        <div class="detail-label">Humidity</div>
+                                        <div class="detail-value" id="humidity">--%</div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💨</span>
+                                    <div>
+                                        <div class="detail-label">Wind</div>
+                                        <div class="detail-value" id="wind">-- km/h</div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">👁️</span>
+                                    <div>
+                                        <div class="detail-label">Visibility</div>
+                                        <div class="detail-value" id="visibility">-- km</div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🌅</span>
+                                    <div>
+                                        <div class="detail-label">Sunrise</div>
+                                        <div class="detail-value" id="sunrise">--:--</div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🌇</span>
+                                    <div>
+                                        <div class="detail-label">Sunset</div>
+                                        <div class="detail-value" id="sunset">--:--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Forecast -->
+                <section class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecastCards" class="forecast-grid"></div>
+                </section>
+
+                <!-- Hourly -->
+                <section class="hourly-section">
+                    <h3>Hourly Forecast</h3>
+                    <div id="hourlyCards" class="hourly-scroll"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a> API</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
